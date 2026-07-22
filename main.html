@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danish Extra</title>
+
+<link rel="preconnect" href="https://lh7-us.googleusercontent.com/sitesv-images-rt/ACHe0d1qDqaFJ9Gk6akKnbOga-KwUnvfQerjgg5XHKXpucFVZGhJXQrl3VVtMcyrE7btz6UN3hyibByAqWkadeX-xEwsZ0j8LV-IUtZN9jXq_2XoLSrUffTv-u_tTyG2Sl4LmuenxzrymD7Ocjg89LbR1fJilWfSqxwUl7RtefdA-S9qTnDQPxZBCXVeDu5cfuA=w16383>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Inter:wght@400;500;600&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-deep: #0d0f17;
+    --accent-flame: #ff5c33;
+    --accent-gold: #ffc857;
+    --ink: #f4f1ea;
+    --ink-dim: #b9b8c4;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg-deep);
+    font-family:'Inter', sans-serif;
+    color: var(--ink);
+  }
+
+  /* ================= SECTION 1: DANISH EXTRA CARD ================= */
+  .hero-section{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  .bg-glow{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,92,51,0.35), transparent 40%),
+      radial-gradient(circle at 80% 30%, rgba(255,200,87,0.20), transparent 45%),
+      radial-gradient(circle at 50% 85%, rgba(120,60,255,0.25), transparent 50%),
+      linear-gradient(160deg, #0d0f17 0%, #14101f 55%, #0d0f17 100%);
+    background-size: 200% 200%;
+    animation: drift 18s ease-in-out infinite;
+  }
+  @keyframes drift{
+    0%{ background-position: 0% 50%; }
+    50%{ background-position: 100% 50%; }
+    100%{ background-position: 0% 50%; }
+  }
+
+  .noise{
+    position:absolute; inset:0; z-index:1; pointer-events:none;
+    opacity:0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .card{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding: 56px 48px;
+    max-width: 460px;
+    width: 92%;
+  }
+
+  .eyebrow{
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    font-weight:600;
+    margin-bottom: 18px;
+    opacity:0.9;
+  }
+
+  .brand{
+    font-family:'Baloo Bhaijaan 2', sans-serif;
+    font-weight:800;
+    font-size: clamp(42px, 8vw, 64px);
+    line-height:1.05;
+    background: linear-gradient(95deg, #fff, var(--accent-gold) 60%, var(--accent-flame));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 14px;
+  }
+
+  .tagline{
+    color: var(--ink-dim);
+    font-size: 16px;
+    margin-bottom: 40px;
+    line-height:1.6;
+  }
+
+  .bell-ring{
+    position:relative;
+    width: 96px; height:96px;
+    margin: 0 auto 34px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .bell-ring::before,
+  .bell-ring::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    border:1.5px solid var(--accent-flame);
+    opacity:0.6;
+    animation: pulse 2.4s ease-out infinite;
+  }
+  .bell-ring::after{ animation-delay: 1.2s; }
+  @keyframes pulse{
+    0%{ transform:scale(0.7); opacity:0.7; }
+    100%{ transform:scale(1.9); opacity:0; }
+  }
+  .bell-core{
+    position:relative;
+    width:60px; height:60px;
+    border-radius:50%;
+    background: linear-gradient(145deg, var(--accent-flame), #c22a13);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 8px 24px rgba(255,92,51,0.4);
+  }
+  .bell-core svg{ width:28px; height:28px; fill:#fff; }
+
+  .btn-row{
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+    align-items:center;
+  }
+
+  .subscribe-btn{
+    position:relative;
+    border:none;
+    cursor:pointer;
+    padding: 16px 44px;
+    font-family:'Baloo Bhaijaan 2', sans-serif;
+    font-size: 19px;
+    font-weight:700;
+    color:#0d0f17;
+    background: linear-gradient(95deg, var(--accent-gold), var(--accent-flame));
+    border-radius: 999px;
+    letter-spacing:0.5px;
+    box-shadow: 0 12px 30px rgba(255,92,51,0.35);
+    transition: transform .18s ease, box-shadow .18s ease;
+    width: 100%;
+    max-width: 300px;
+  }
+  .subscribe-btn:hover{
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 16px 36px rgba(255,92,51,0.5);
+  }
+  .subscribe-btn:active{ transform: translateY(0) scale(0.98); }
+
+  .know-more{
+    background:transparent;
+    border: 1.5px solid rgba(244,241,234,0.3);
+    color: var(--ink);
+    padding: 13px 38px;
+    border-radius: 999px;
+    font-family:'Inter', sans-serif;
+    font-size: 15px;
+    font-weight:500;
+    cursor:pointer;
+    width: 100%;
+    max-width: 300px;
+    transition: border-color .18s ease, background .18s ease;
+  }
+  .know-more:hover{
+    border-color: var(--accent-gold);
+    background: rgba(255,200,87,0.08);
+  }
+
+  .footnote{
+    margin-top: 30px;
+    font-size: 12.5px;
+    color: rgba(185,184,196,0.55);
+    letter-spacing:0.4px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .bg-glow, .bell-ring::before, .bell-ring::after{ animation: none; }
+  }
+
+  /* ================= SECTION 2: ARCADE (GATE + GAMES) ================= */
+  .arcade-section{
+    font-family: 'Orbitron', sans-serif;
+    background: radial-gradient(circle at 20% 30%, #0a0f1e, #03050b);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+  }
+
+  .gate-box {
+    max-width: 500px;
+    width: 100%;
+    background: rgba(10, 18, 36, 0.85);
+    border: 2px solid #00f7ff;
+    box-shadow: 0 0 40px #00f7ff55, inset 0 0 30px #00f7ff33;
+    border-radius: 40px;
+    padding: 40px 30px;
+    text-align: center;
+  }
+
+  .gate-box h1 {
+    font-size: 1.8rem;
+    color: #f0fc3a;
+    text-shadow: 0 0 20px #f0fc3a, 0 0 40px #ffb300;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+
+  .gate-box p {
+    color: #b8f2ff;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    line-height: 1.6;
+  }
+
+  .gate-input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 30px;
+    border: 2px solid #3fc3ff;
+    background: #111a2b;
+    color: #fff9b0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    text-align: center;
+    letter-spacing: 2px;
+    outline: none;
+    margin-bottom: 20px;
+  }
+
+  .gate-input:focus {
+    border-color: #ffdd44;
+    box-shadow: 0 0 20px #ffdd4488;
+  }
+
+  .gate-btn {
+    background: #1a2c44;
+    border: 2px solid #66d0ff;
+    color: #c0ecff;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    padding: 12px 35px;
+    border-radius: 60px;
+    box-shadow: 0 0 30px #0088ff66;
+    cursor: pointer;
+    transition: 0.2s;
+    letter-spacing: 2px;
+  }
+
+  .gate-btn:hover {
+    background: #2b4970;
+    border-color: #f5ff9e;
+    box-shadow: 0 0 50px #ffdd44;
+    color: #fffcb0;
+    transform: scale(1.02);
+  }
+
+  .gate-msg {
+    margin-top: 15px;
+    min-height: 24px;
+    color: #ff6a6a;
+    font-size: 0.95rem;
+  }
+
+  .arcade-box {
+    display: none;
+    max-width: 1100px;
+    width: 100%;
+    background: rgba(10, 18, 36, 0.75);
+    backdrop-filter: blur(4px);
+    border: 2px solid #00f7ff;
+    box-shadow: 0 0 40px #00f7ff55, inset 0 0 30px #00f7ff33;
+    border-radius: 60px 60px 30px 30px;
+    padding: 30px 25px 40px;
+    transition: 0.3s;
+  }
+
+  .arcade-box.show { display: block; }
+
+  h1.main-title {
+    text-align: center;
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #f0fc3a;
+    text-shadow: 0 0 20px #f0fc3a, 0 0 40px #ffb300, 0 0 80px #ff6a00;
+    margin-bottom: 10px;
+    word-break: break-word;
+  }
+
+  .author-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+    background: #0b1424aa;
+    padding: 10px 25px;
+    border-radius: 60px;
+    border: 1px solid #3f9eff55;
+    backdrop-filter: blur(2px);
+  }
+
+  .author-section img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid #ffd966;
+    box-shadow: 0 0 30px #ffaa33;
+    object-fit: cover;
+  }
+
+  .author-section span {
+    color: #b8f2ff;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px #00a6ff;
+    font-weight: 700;
+  }
+
+  .author-section small {
+    color: #ffd966;
+    font-size: 1rem;
+    opacity: 0.9;
+  }
+
+  .game-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px 50px;
+    margin: 15px 0 30px;
+  }
+
+  .game-card {
+    background: #111a2bdd;
+    backdrop-filter: blur(2px);
+    border: 1px solid #3fc3ff;
+    border-radius: 40px;
+    padding: 20px 25px 30px;
+    box-shadow: 0 10px 30px rgba(0, 20, 40, 0.8);
+    flex: 1 1 380px;
+    min-width: 320px;
+    transition: 0.2s;
+  }
+
+  .game-card h2 {
+    color: #b8f2ff;
+    text-align: center;
+    font-size: 1.9rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px #00a6ff;
+    margin-bottom: 15px;
+    border-bottom: 2px dashed #3f9eff;
+    padding-bottom: 8px;
+  }
+
+  #snakeCanvas {
+    display: block;
+    margin: 0 auto;
+    background-color: #1d2b3a;
+    border: 4px solid #3fc3ff;
+    border-radius: 28px;
+    box-shadow: 0 0 30px #0088ff77;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1/1;
+    image-rendering: crisp-edges;
+  }
+
+  .snake-score {
+    text-align: center;
+    color: #ffd966;
+    font-size: 1.8rem;
+    margin-top: 12px;
+    text-shadow: 0 0 12px #ffb347;
+  }
+
+  .ttt-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 380px;
+    margin: 10px auto;
+    aspect-ratio: 1/1;
+  }
+
+  .ttt-cell {
+    background: #111f31;
+    border: 3px solid #00d0ff;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: #f0fc9e;
+    text-shadow: 0 0 25px #ffee00;
+    box-shadow: inset 0 0 20px #0088ff44, 0 0 20px #00a6ff33;
+    transition: 0.15s;
+    cursor: pointer;
+    aspect-ratio: 1/1;
+  }
+
+  .ttt-cell:hover {
+    background: #1d334f;
+    transform: scale(0.96);
+    border-color: #ffbb33;
+  }
+
+  .ttt-status {
+    text-align: center;
+    font-size: 1.6rem;
+    margin: 15px 0 5px;
+    color: #b2f0ff;
+    letter-spacing: 1px;
+    min-height: 3.5rem;
+  }
+
+  .reset-btn {
+    background: #1a2c44;
+    border: 2px solid #66d0ff;
+    color: #c0ecff;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    padding: 12px 30px;
+    border-radius: 60px;
+    box-shadow: 0 0 30px #0088ff66;
+    cursor: pointer;
+    transition: 0.2s;
+    letter-spacing: 2px;
+    display: inline-block;
+    margin-top: 8px;
+  }
+
+  .reset-btn:hover {
+    background: #2b4970;
+    border-color: #f5ff9e;
+    box-shadow: 0 0 50px #ffdd44;
+    color: #fffcb0;
+    transform: scale(1.02);
+  }
+
+  .ttt-center { text-align: center; }
+
+  .music-zone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 20px 0 5px;
+    flex-wrap: wrap;
+  }
+
+  .music-btn {
+    background: #131f33;
+    border: 2px solid #3fc3ff;
+    border-radius: 60px;
+    color: #bbebff;
+    font-size: 1.2rem;
+    padding: 10px 28px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 0 20px #0077ff55;
+    letter-spacing: 2px;
+  }
+
+  .music-btn:hover {
+    background: #1f3b5c;
+    border-color: #f5ff7a;
+    color: #fff9b0;
+    box-shadow: 0 0 40px #ffbb33;
+  }
+
+  .credit {
+    text-align: center;
+    color: #6d8faa;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    border-top: 1px solid #2f4a66;
+    padding-top: 18px;
+  }
+
+  @media (max-width: 700px) {
+    .arcade-box { padding: 15px; }
+    h1.main-title { font-size: 2.5rem; }
+    .game-card { padding: 15px; }
+    .ttt-cell { font-size: 3.5rem; }
+    .author-section span { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= SECTION 1: DANISH EXTRA CARD ================= -->
+<section class="hero-section">
+  <div class="bg-glow"></div>
+  <div class="noise"></div>
+
+  <div class="card">
+    <div class="eyebrow">new video after 2 days so conect with us</div>
+
+    <div class="bell-ring">
+      <div class="bell-core">
+        <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+      </div>
+    </div>
+
+    <h1 class="brand">Danish Extra</h1>
+    <p class="tagline">for more videos.<br>subscribe now!</p>
+
+    <div class="btn-row">
+      <button class="subscribe-btn">Subscribe to Danish Extra</button>
+      <button class="know-more" onclick="document.getElementById('arcadeSection').scrollIntoView({behavior:'smooth'})">Know More</button>
+    </div>
+
+    <p class="footnote">click the bell to get notified about new videos</p>
+  </div>
